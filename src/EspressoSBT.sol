@@ -46,7 +46,8 @@ contract EspressoSelfSBT is SelfVerificationRoot, ERC5192, Ownable {
     bytes32 public immutable DOMAIN_SEPARATOR;
 
     /// @notice EIP-712 type hash for VerifyIdentity message with ethereumAddress
-    bytes32 public constant VERIFY_IDENTITY_TYPEHASH = keccak256("VerifyIdentity(address wallet,uint256 timestamp,address ethereumAddress)");
+    bytes32 public constant VERIFY_IDENTITY_TYPEHASH =
+        keccak256("VerifyIdentity(address wallet,uint256 timestamp,address ethereumAddress)");
 
     /*//////////////////////////////////////////////////////////////
                                   EVENTS
@@ -78,10 +79,7 @@ contract EspressoSelfSBT is SelfVerificationRoot, ERC5192, Ownable {
     /// @param ethereumAddress The Ethereum address for airdrop distribution
     /// @param timestamp The timestamp of the verification
     event VerificationCompleted(
-        address indexed celoAddress,
-        uint256 indexed nullifier,
-        address indexed ethereumAddress,
-        uint256 timestamp
+        address indexed celoAddress, uint256 indexed nullifier, address indexed ethereumAddress, uint256 timestamp
     );
 
     /*//////////////////////////////////////////////////////////////
@@ -379,15 +377,24 @@ contract EspressoSelfSBT is SelfVerificationRoot, ERC5192, Ownable {
     /// @param expectedSigner The address that should have signed the message
     /// @param userData The user context data containing ASCII-encoded signature payload
     /// @return ethereumAddress The extracted Ethereum address for airdrop
-    function _verifySignature(address expectedSigner, bytes memory userData) internal view returns (address ethereumAddress) {
+    function _verifySignature(
+        address expectedSigner,
+        bytes memory userData
+    )
+        internal
+        view
+        returns (address ethereumAddress)
+    {
         // userData contains ASCII-encoded hex string: "0x" + hex(signature + timestamp + ethereumAddress)
-        // Minimum length: "0x" (2 chars) + signature (130 chars) + timestamp (64 chars) + ethereumAddress (40 chars) = 236 chars
+        // Minimum length: "0x" (2 chars) + signature (130 chars) + timestamp (64 chars) + ethereumAddress (40 chars) =
+        // 236 chars
         if (userData.length < 236) revert InvalidUserData();
 
         // Decode ASCII hex string to bytes
         bytes memory decodedData = _asciiHexToBytes(userData);
 
-        // decodedData should contain: signature (65 bytes) + timestamp (32 bytes) + ethereumAddress (20 bytes) = 117 bytes
+        // decodedData should contain: signature (65 bytes) + timestamp (32 bytes) + ethereumAddress (20 bytes) = 117
+        // bytes
         if (decodedData.length < 117) revert InvalidUserData();
 
         // Extract signature (first 65 bytes)
@@ -420,7 +427,8 @@ contract EspressoSelfSBT is SelfVerificationRoot, ERC5192, Ownable {
         }
 
         // Reconstruct the EIP-712 struct hash with ethereumAddress
-        bytes32 structHash = keccak256(abi.encode(VERIFY_IDENTITY_TYPEHASH, expectedSigner, signatureTimestamp, ethereumAddress));
+        bytes32 structHash =
+            keccak256(abi.encode(VERIFY_IDENTITY_TYPEHASH, expectedSigner, signatureTimestamp, ethereumAddress));
 
         // Create the EIP-712 digest
         bytes32 digest = keccak256(abi.encodePacked("\x19\x01", DOMAIN_SEPARATOR, structHash));
