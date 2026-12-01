@@ -42,6 +42,9 @@ on:
         default: "15552000"
         type: string
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
