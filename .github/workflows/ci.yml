@@ -28,7 +28,7 @@ jobs:
       - name: "Install Pnpm"
         uses: "pnpm/action-setup@v2"
         with:
-          version: "8"
+          version: "10"
 
       - name: "Install Node.js"
         uses: "actions/setup-node@v3"
@@ -37,7 +37,7 @@ jobs:
           node-version: "lts/*"
 
       - name: "Install the Node.js dependencies"
-        run: "pnpm install"
+        run: "pnpm install --frozen-lockfile"
 
       - name: "Lint the contracts"
         run: |
