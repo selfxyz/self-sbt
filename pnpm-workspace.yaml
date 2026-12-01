@@ -4,10 +4,6 @@
 packages:
   - "."
 
-allowBuilds:
-  blake-hash: set this to true or false
-  keccak: set this to true or false
-
 overrides:
   '@selfxyz/contracts>node-forge': '^1.4.4'
   'axios': '^1.21.1'
