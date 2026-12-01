@@ -688,7 +688,8 @@ contract EspressoSelfSBTTest is Test {
         bytes memory signature = abi.encodePacked(r, s, v);
 
         // Pack the user context data with signature, timestamp, and ethereumAddress
-        // Format: ASCII hex string of signature (65 bytes) + timestamp (32 bytes) + ethereumAddress (20 bytes) = 117 bytes
+        // Format: ASCII hex string of signature (65 bytes) + timestamp (32 bytes) + ethereumAddress (20 bytes) = 117
+        // bytes
         bytes memory rawData = abi.encodePacked(signature, bytes32(timestamp), bytes20(ethereumAddr));
         userContextData = _bytesToAsciiHex(rawData);
     }

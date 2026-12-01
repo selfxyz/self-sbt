@@ -12,6 +12,7 @@ lib
 .pnp.*
 lcov.info
 yarn.lock
+package-lock.json
 
 # broadcasts
 !broadcast
