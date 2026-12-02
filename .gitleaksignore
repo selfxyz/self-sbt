@@ -1,0 +1,21 @@
+# Findings the gitleaks secret scan should skip (used by the compliance workflow's weekly full-history scan).
+# Each entry is a gitleaks fingerprint: commit:file:rule:line.
+# Every entry was reviewed on 2026-12-02: false positives and test fixtures only; real secrets are never listed here.
+
+# code identifiers in tests (false-positive, 4)
+2f775b510fa3c969e5174cb563aa00ecd5010c16:test/EspressoSelfSBT.t.sol:generic-api-key:679
+2f775b510fa3c969e5174cb563aa00ecd5010c16:test/EspressoSelfSBT.t.sol:generic-api-key:681
+67ce46a3a48f41a86bb2b6da8be9d5f34fe591b2:test/SelfSBTV2.t.sol:generic-api-key:719
+67ce46a3a48f41a86bb2b6da8be9d5f34fe591b2:test/SelfSBTV2.t.sol:generic-api-key:721
+
+# placeholder values in deployment docs (false-positive, 2)
+0441b9ed6af8777b61cc0fdf58fde176092b84a7:DEPLOYMENT.md:generic-api-key:215
+0441b9ed6af8777b61cc0fdf58fde176092b84a7:DEPLOYMENT.md:generic-api-key:216
+
+# Anvil default keys in Foundry tests (test-or-sample, 6)
+2f775b510fa3c969e5174cb563aa00ecd5010c16:test/EspressoSelfSBT.t.sol:generic-api-key:29
+2f775b510fa3c969e5174cb563aa00ecd5010c16:test/EspressoSelfSBT.t.sol:generic-api-key:30
+2f775b510fa3c969e5174cb563aa00ecd5010c16:test/EspressoSelfSBT.t.sol:generic-api-key:31
+67ce46a3a48f41a86bb2b6da8be9d5f34fe591b2:test/SelfSBTV2.t.sol:generic-api-key:28
+67ce46a3a48f41a86bb2b6da8be9d5f34fe591b2:test/SelfSBTV2.t.sol:generic-api-key:29
+67ce46a3a48f41a86bb2b6da8be9d5f34fe591b2:test/SelfSBTV2.t.sol:generic-api-key:30
